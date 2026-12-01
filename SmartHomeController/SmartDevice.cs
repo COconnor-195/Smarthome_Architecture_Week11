@@ -15,13 +15,27 @@ namespace SmartHomeController
         public int DeviceID
         {
             get { return deviceID; }
-            set { deviceID = value; }
-        }
+            set {
+                if (value < 1)
+                {
+                    throw new ArgumentOutOfRangeException("The device ID must be a positive integer.");
+                }
+
+                 deviceID = value; }
+            }
 
         public string DeviceName
         {
             get { return deviceName; }
-            set { deviceName = value; }
+            set { 
+                
+                if (string.IsNullOrWhiteSpace(value) || value.Length > 30)
+                {
+                    throw new ArgumentException("The device name cannot be empty.");
+                }
+
+
+                deviceName = value; }
         }
 
         public bool Status
