@@ -25,7 +25,7 @@ namespace SmartHomeController
 
         }
 
-        public void Load()
+        public List<SmartDevice> Load()
         {
 
             List<SmartDevice> devices = new List<SmartDevice>();
@@ -36,6 +36,7 @@ namespace SmartHomeController
                
                 devices.Add(FromCsv(line));
             }
+            return devices;
 
         }
 
@@ -44,6 +45,7 @@ namespace SmartHomeController
             string[] parts = line.Split(',');
 
             // split line by coma into relevant variables
+            
             string type = parts[0];
             int id = int.Parse(parts[1]); 
             string name = parts[2]; 
